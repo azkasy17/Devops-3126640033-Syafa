@@ -37,39 +37,29 @@ Direktori kerja `~/docker-lab/bab-09` disiapkan pada Ubuntu WSL. Berkas compose.
 
 **Gambar 1. Direktori kerja**
 
-> Screenshot 1 belum diunggah. Nama file: `assets/prak9-1.jpg`.
-
-<!-- ![Direktori kerja](../assets/prak9-1.jpg) -->
+![Direktori kerja](../assets/prak9-1.png)
 
 **Gambar 2. Berkas tersembunyi**
 
-> Screenshot 2 belum diunggah. Nama file: `assets/prak9-2.jpg`.
-
-<!-- ![Berkas tersembunyi](../assets/prak9-2.jpg) -->
+![Berkas tersembunyi](../assets/prak9-2.png)
 
 **Gambar 3. Struktur proyek**
 
-> Screenshot 3 belum diunggah. Nama file: `assets/prak9-3.jpg`.
-
-<!-- ![Struktur proyek](../assets/prak9-3.jpg) -->
+![Struktur proyek](../assets/prak9-3.png)
 
 ### B. Generate environment
 `./scripts/generate-env.sh` menghasilkan konfigurasi lokal. Permission .env diperiksa dan bernilai 600. Kredensial tidak dicantumkan dalam laporan.
 
 **Gambar 4. Environment tersamarkan**
 
-> Screenshot 4 belum diunggah. Nama file: `assets/prak9-4.jpg`.
-
-<!-- ![Environment tersamarkan](../assets/prak9-4.jpg) -->
+![Environment tersamarkan](../assets/prak9-4.png)
 
 ### C. Validasi statis
 `./scripts/validate-lab.sh` menghasilkan PASS untuk JSON realm, kebijakan OIDC/RBAC dan validasi statis.
 
 **Gambar 5. Validasi statis**
 
-> Screenshot 5 belum diunggah. Nama file: `assets/prak9-5.jpg`.
-
-<!-- ![Validasi statis](../assets/prak9-5.jpg) -->
+![Validasi statis](../assets/prak9-5.png)
 
 ### D. Build dan deployment
 Image PostgreSQL dan Keycloak diunduh, kemudian image Flask dibangun. Setelah penyesuaian jaringan dan dependency, ketiga layanan berjalan.
@@ -84,17 +74,13 @@ curl -fsS http://keycloak.localhost:8080/realms/devsecops-lab/.well-known/openid
 ```
 Flask dan database berstatus healthy; readiness Keycloak UP dan discovery berhasil.
 
-**Gambar 6. Status container**
+**Gambar 6. Build dan deployment awal**
 
-> Screenshot 6 belum diunggah. Nama file: `assets/prak9-6.jpg`.
-
-<!-- ![Status container](../assets/prak9-6.jpg) -->
+![Build dan deployment awal](../assets/prak9-6.png)
 
 **Gambar 7. Health dan discovery**
 
-> Screenshot 7 belum diunggah. Nama file: `assets/prak9-7.jpg`.
-
-<!-- ![Health dan discovery](../assets/prak9-7.jpg) -->
+![Health dan discovery](../assets/prak9-7.png)
 
 ### E. Autentikasi dan RBAC
 Aplikasi dibuka melalui http://localhost:5000. Login mahasiswa1 dilakukan melalui Keycloak, dilanjutkan pengujian Viewer dan Admin. Setelah logout SSO, pengujian diulang menggunakan adminlab.
@@ -109,45 +95,43 @@ Hasil menunjukkan autentikasi dan otorisasi merupakan dua proses berbeda: penggu
 
 **Gambar 8. Halaman utama**
 
-> Screenshot 8 belum diunggah. Nama file: `assets/prak9-8.jpg`.
+![Halaman utama](../assets/prak9-8.png)
 
-<!-- ![Halaman utama](../assets/prak9-8.jpg) -->
+**Gambar 9. Daftar pengguna Keycloak**
 
-**Gambar 9. Identitas mahasiswa1**
+![Daftar pengguna Keycloak](../assets/prak9-9.png)
 
-> Screenshot 9 belum diunggah. Nama file: `assets/prak9-9.jpg`.
+**Gambar 10. Role mapping mahasiswa1**
 
-<!-- ![Identitas mahasiswa1](../assets/prak9-9.jpg) -->
+![Role mapping mahasiswa1](../assets/prak9-10.png)
 
-**Gambar 10. Viewer mahasiswa1**
+**Gambar 11. Konfigurasi mapper sebelum penyesuaian**
 
-> Screenshot 10 belum diunggah. Nama file: `assets/prak9-10.jpg`.
+![Konfigurasi mapper sebelum penyesuaian](../assets/prak9-11.png)
 
-<!-- ![Viewer mahasiswa1](../assets/prak9-10.jpg) -->
+**Gambar 12. Client scopes flask-app**
 
-**Gambar 11. Admin ditolak untuk mahasiswa1**
+![Client scopes flask-app](../assets/prak9-12.png)
 
-> Screenshot 11 belum diunggah. Nama file: `assets/prak9-11.jpg`.
+**Gambar 13. Identitas mahasiswa1**
 
-<!-- ![Admin ditolak untuk mahasiswa1](../assets/prak9-11.jpg) -->
+![Identitas mahasiswa1](../assets/prak9-13.png)
 
-**Gambar 12. Identitas adminlab**
+**Gambar 14. Viewer mahasiswa1**
 
-> Screenshot 12 belum diunggah. Nama file: `assets/prak9-12.jpg`.
+![Viewer mahasiswa1](../assets/prak9-14.png)
 
-<!-- ![Identitas adminlab](../assets/prak9-12.jpg) -->
+> Screenshot khusus penolakan Admin untuk mahasiswa1 tidak tersedia pada folder Drive; hasil dicatat berdasarkan pengujian manual.
 
-**Gambar 13. Viewer adminlab**
+**Gambar 15. Identitas adminlab**
 
-> Screenshot 13 belum diunggah. Nama file: `assets/prak9-13.jpg`.
+![Identitas adminlab](../assets/prak9-15.png)
 
-<!-- ![Viewer adminlab](../assets/prak9-13.jpg) -->
+**Gambar 16. Viewer adminlab**
 
-**Gambar 14. Admin adminlab**
+![Viewer adminlab](../assets/prak9-16.png)
 
-> Screenshot 14 belum diunggah. Nama file: `assets/prak9-14.jpg`.
-
-<!-- ![Admin adminlab](../assets/prak9-14.jpg) -->
+> Screenshot khusus akses Admin untuk adminlab tidak tersedia pada folder Drive; hasil dicatat berdasarkan pengujian manual.
 
 ### F. Negative testing
 ```bash
@@ -163,11 +147,13 @@ Jumlah kegagalan: 0
 ```
 Pada pengujian awal, skrip mengharapkan HTTP 400 untuk PKCE yang hilang. Keycloak mengembalikan HTTP 302 dengan error=invalid_request dan error_description=Missing+parameter%3A+code_challenge_method. Skrip disesuaikan untuk memeriksa pesan error tersebut; Require PKCE dan S256 tetap aktif. Respons 302 tanpa body menyebabkan missing-pkce.html kosong, sedangkan header tersimpan sebagai bukti.
 
-**Gambar 15. Negative testing**
+**Gambar 17. Konfigurasi PKCE S256**
 
-> Screenshot 15 belum diunggah. Nama file: `assets/prak9-15.jpg`.
+![Konfigurasi PKCE S256](../assets/prak9-17.png)
 
-<!-- ![Negative testing](../assets/prak9-15.jpg) -->
+**Gambar 18. Negative testing setelah revisi**
+
+![Negative testing setelah revisi](../assets/prak9-18.png)
 
 ### G. Hardening dan persistensi
 ```bash
@@ -195,23 +181,17 @@ curl -fsS http://keycloak.localhost:8080/realms/devsecops-lab/.well-known/openid
 
 Volume database mempertahankan realm setelah restart.
 
-**Gambar 16. Non-root dan batas container**
+**Gambar 19. Non-root dan batas container**
 
-> Screenshot 16 belum diunggah. Nama file: `assets/prak9-16.jpg`.
+![Non-root dan batas container](../assets/prak9-19.png)
 
-<!-- ![Non-root dan batas container](../assets/prak9-16.jpg) -->
+**Gambar 20. Penolakan penulisan root filesystem**
 
-**Gambar 17. Read-only dan /tmp**
+![Penolakan penulisan root filesystem](../assets/prak9-20.png)
 
-> Screenshot 17 belum diunggah. Nama file: `assets/prak9-17.jpg`.
+**Gambar 21. Persistensi realm setelah restart**
 
-<!-- ![Read-only dan /tmp](../assets/prak9-17.jpg) -->
-
-**Gambar 18. Persistensi realm**
-
-> Screenshot 18 belum diunggah. Nama file: `assets/prak9-18.jpg`.
-
-<!-- ![Persistensi realm](../assets/prak9-18.jpg) -->
+![Persistensi realm setelah restart](../assets/prak9-21.png)
 
 ### H. Pengumpulan evidence
 ```bash
@@ -227,23 +207,21 @@ Sebanyak 13 file evidence (di luar .gitkeep) dihasilkan dengan penggunaan disk s
 
 File evidence: app-health.json, compose-images.txt, compose-no-interpolate.yaml, compose-ps.txt, direct-grant.json, invalid-redirect.html, keycloak-readiness.json, missing-pkce-headers.txt, missing-pkce.html, negative-tests.txt, openid-configuration.json, service-logs.txt, source-sha256.txt. Manifest disimpan di luar reports/.
 
-**Gambar 19. Pengumpulan evidence**
+**Gambar 22. Pengumpulan evidence dan daftar file**
 
-> Screenshot 19 belum diunggah. Nama file: `assets/prak9-19.jpg`.
+![Pengumpulan evidence dan daftar file](../assets/prak9-22.png)
 
-<!-- ![Pengumpulan evidence](../assets/prak9-19.jpg) -->
+**Gambar 23. Manifest SHA-256**
 
-**Gambar 20. Daftar evidence dan manifest**
+![Manifest SHA-256](../assets/prak9-23.png)
 
-> Screenshot 20 belum diunggah. Nama file: `assets/prak9-20.jpg`.
+**Gambar 24. Validasi akhir dan status container**
 
-<!-- ![Daftar evidence dan manifest](../assets/prak9-20.jpg) -->
+![Validasi akhir dan status container](../assets/prak9-24.png)
 
-**Gambar 21. Validasi akhir**
+**Gambar 25. Verifikasi checksum dan pemeriksaan secret**
 
-> Screenshot 21 belum diunggah. Nama file: `assets/prak9-21.jpg`.
-
-<!-- ![Validasi akhir](../assets/prak9-21.jpg) -->
+![Verifikasi checksum dan pemeriksaan secret](../assets/prak9-25.png)
 
 ### I. Cleanup
 ```bash
@@ -254,11 +232,9 @@ ls -lh reports/
 ```
 Tiga container dan dua network berhasil dihapus. Tidak ada container tersisa; volume devsecops-bab09_keycloak-db-data dan seluruh evidence tetap tersedia. Opsi -v tidak digunakan.
 
-**Gambar 22. Cleanup**
+**Gambar 26. Cleanup**
 
-> Screenshot 22 belum diunggah. Nama file: `assets/prak9-22.jpg`.
-
-<!-- ![Cleanup](../assets/prak9-22.jpg) -->
+![Cleanup](../assets/prak9-26.png)
 
 ## KENDALA DAN TROUBLESHOOTING
 
@@ -292,4 +268,4 @@ Praktikum berhasil menerapkan autentikasi OIDC dan otorisasi berbasis role mengg
 - [Cheatsheet Bab 9 – DevSecOps](https://github.com/ferryas-pens/devsecops/blob/main/cheatsheets/bab-09-cs.md)
 - Hasil pengujian terminal dan browser praktikum tanggal 16 Desember 2026.
 
-> Dokumentasi screenshot masih perlu dilengkapi. File .env, password, token dan cookie tidak disertakan.
+> Dokumentasi memuat 26 screenshot yang telah ditinjau. Dua file tidak disertakan: satu memperlihatkan kredensial dan satu berupa gambar kosong. Screenshot khusus akses Admin untuk kedua pengguna tidak tersedia; hasilnya dicatat dari pengujian manual. File .env dan evidence mentah tidak diunggah.
